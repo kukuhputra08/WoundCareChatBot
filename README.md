@@ -10,7 +10,7 @@
 
 Aplikasi ini dikembangkan sebagai sarana edukasi dan triase awal, membantu pengguna mengenali kondisi luka (seperti memar, lecet, luka bakar, dll) dan menentukan apakah luka tersebut bisa dirawat mandiri atau memerlukan penanganan medis segera.
 
-🔗 **Live Demo:** [Klik di sini untuk mencoba aplikasi](https://kukuhputra08-woundtreatment.hf.space) *(Ganti dengan link HF kamu)*
+🔗 **Live Demo:** [Klik di sini untuk mencoba aplikasi](https://kukuhputra08-woundtreatment.hf.space) 
 
 ---
 
