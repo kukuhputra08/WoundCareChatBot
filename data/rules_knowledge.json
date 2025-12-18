@@ -1,0 +1,1403 @@
+[
+  {
+    "id": "bruise_size_small_medium",
+    "scope": "Bruises",
+    "dimension": "size",
+    "if": {
+      "wound_type": "Bruises",
+      "ukuran_luka_in": ["<1 cm", "1–2 cm", "3–5 cm"]
+    },
+    "then": {
+      "triage_level": "self-care",
+      "recommendations": [
+        "Istirahatkan bagian tubuh yang memar.",
+        "Batasi aktivitas yang melibatkan area tersebut selama 24–48 jam pertama.",
+        "Gunakan kompres dingin 15–20 menit setiap 1–2 jam pada 48 jam pertama."
+      ],
+      "otc": [
+        "Gunakan gel atau salep heparin atau analgesik topikal bila diperlukan.",
+        "Bila nyeri, konsumsi parasetamol sesuai dosis pada kemasan."
+      ],
+      "warnings": [
+        "Jangan pijat area memar karena dapat memperparah kerusakan pembuluh darah.",
+        "Hindari kompres panas pada 48 jam pertama.",
+        "Jangan menempelkan es langsung ke kulit."
+      ]
+    }
+  },
+
+  {
+    "id": "bruise_size_large",
+    "scope": "Bruises",
+    "dimension": "size",
+    "if": {
+      "wound_type": "Bruises",
+      "ukuran_luka_in": [">5 cm"]
+    },
+    "then": {
+      "triage_level": "urgent-24h",
+      "recommendations": [
+        "Memar yang sangat besar (>5 cm) dapat mengindikasikan cedera jaringan yang lebih dalam.",
+        "Disarankan untuk konsultasi ke tenaga medis dalam 24 jam."
+      ],
+      "otc": [
+        "Parasetamol bila diperlukan."
+      ],
+      "warnings": [
+        "Segera ke fasilitas kesehatan jika memar terus membesar atau nyeri semakin berat."
+      ]
+    }
+  },
+  {
+    "id": "bruise_duration_acute",
+    "scope": "Bruises",
+    "dimension": "duration",
+    "if": {
+      "wound_type": "Bruises",
+      "durasi_in": ["<1 hari", "1–3 hari"]
+    },
+    "then": {
+      "triage_level": "self-care",
+      "recommendations": [
+        "Gunakan kompres dingin secara berkala pada fase awal.",
+        "Istirahatkan area memar untuk mengurangi peradangan."
+      ],
+      "warnings": [
+        "Jika nyeri atau memar semakin memburuk dalam beberapa hari, konsultasikan ke tenaga medis."
+      ]
+    }
+  },
+
+  {
+    "id": "bruise_duration_subacute",
+    "scope": "Bruises",
+    "dimension": "duration",
+    "if": {
+      "wound_type": "Bruises",
+      "durasi_in": ["4–7 hari"]
+    },
+    "then": {
+      "triage_level": "self-care",
+      "recommendations": [
+        "Mulai gunakan kompres hangat untuk membantu penyerapan memar.",
+        "Lakukan gerakan ringan untuk membantu sirkulasi darah."
+      ],
+      "warnings": [
+        "Jika memar tidak membaik setelah satu minggu, lakukan pemeriksaan ke tenaga medis."
+      ]
+    }
+  },
+
+  {
+    "id": "bruise_duration_chronic",
+    "scope": "Bruises",
+    "dimension": "duration",
+    "if": {
+      "wound_type": "Bruises",
+      "durasi_in": [">1 minggu"]
+    },
+    "then": {
+      "triage_level": "urgent-24h",
+      "recommendations": [
+        "Memar yang bertahan lebih dari satu minggu perlu evaluasi lebih lanjut.",
+        "Konsultasikan ke tenaga medis untuk memastikan tidak ada masalah pembekuan darah."
+      ],
+      "warnings": [
+        "Jika disertai gejala berat seperti nyeri hebat atau pembengkakan luas, segera ke IGD."
+      ]
+    }
+  },
+  {
+    "id": "bruise_symptom_none",
+    "scope": "Bruises",
+    "dimension": "symptom",
+    "if": {
+      "wound_type": "Bruises",
+      "gejala_tambahan_not_any": [
+        "Nyeri hebat",
+        "Bengkak atau kemerahan menyebar",
+        "Perdarahan aktif",
+        "Nanah",
+        "Bau tidak sedap",
+        "Demam"
+      ]
+    },
+    "then": {
+      "triage_level": "self-care",
+      "recommendations": [
+        "Tidak adanya gejala berat menunjukkan memar kemungkinan tidak berkomplikasi.",
+        "Lanjutkan perawatan mandiri seperti kompres dingin, istirahat, dan hindari benturan ulang."
+      ],
+      "warnings": [
+        "Pantau kondisi; jika muncul gejala berat, segera periksakan diri."
+      ]
+    }
+  },
+  {
+    "id": "bruise_symptom_spreading_redness",
+    "scope": "Bruises",
+    "dimension": "symptom",
+    "if": {
+      "wound_type": "Bruises",
+      "gejala_tambahan_any": ["Bengkak atau kemerahan menyebar"]
+    },
+    "then": {
+      "triage_level": "urgent-24h",
+      "recommendations": [
+        "Bengkak atau kemerahan menyebar dapat menandakan peradangan yang perlu diawasi.",
+        "Disarankan pemeriksaan tenaga medis dalam 24 jam."
+      ],
+      "warnings": [
+        "Jika kemerahan menyebar cepat atau muncul demam, segera ke IGD."
+      ]
+    }
+  },
+
+  {
+    "id": "bruise_symptom_severe_pain",
+    "scope": "Bruises",
+    "dimension": "symptom",
+    "if": {
+      "wound_type": "Bruises",
+      "gejala_tambahan_any": ["Nyeri hebat"]
+    },
+    "then": {
+      "triage_level": "urgent-24h",
+      "recommendations": [
+        "Nyeri hebat dapat menandakan cedera jaringan dalam.",
+        "Konsultasikan kondisi ini dalam 24 jam."
+      ],
+      "otc": [
+        "Parasetamol dapat membantu meredakan nyeri."
+      ],
+      "warnings": [
+        "Segera ke IGD bila disertai mati rasa atau sulit menggerakkan anggota tubuh."
+      ]
+    }
+  },
+
+  {
+    "id": "bruise_symptom_infection_or_bleeding",
+    "scope": "Bruises",
+    "dimension": "symptom",
+    "if": {
+      "wound_type": "Bruises",
+      "gejala_tambahan_any": [
+        "Nanah",
+        "Bau tidak sedap",
+        "Perdarahan aktif",
+        "Demam"
+      ]
+    },
+    "then": {
+      "triage_level": "urgent-24h",
+      "recommendations": [
+        "Gejala seperti nanah, bau tidak sedap, perdarahan aktif, atau demam perlu penilaian medis segera.",
+        "Periksakan diri ke fasilitas kesehatan untuk evaluasi lebih lanjut."
+      ],
+      "warnings": [
+        "Jika disertai demam tinggi atau menggigil, segera ke IGD."
+      ]
+    }
+  },
+
+  {
+    "id": "bruise_comorbid_none",
+    "scope": "Bruises",
+    "dimension": "comorbid",
+    "if": {
+      "wound_type": "Bruises",
+      "riwayat_penyakit_not_any": [
+        "Diabetes",
+        "Hipertensi",
+        "Gangguan pembekuan darah",
+        "Alergi obat",
+        "Penyakit kulit",
+        "Gangguan imun"
+      ]
+    },
+    "then": {
+      "triage_level": "self-care",
+      "recommendations": [
+        "Tidak adanya penyakit penyerta berisiko membuat memar lebih cenderung ringan."
+      ],
+      "warnings": [
+        "Jika kamu sering memar tanpa sebab jelas, pertimbangkan pemeriksaan kesehatan."
+      ]
+    }
+  },
+
+  {
+    "id": "bruise_comorbid_bleeding_disorder",
+    "scope": "Bruises",
+    "dimension": "comorbid",
+    "if": {
+      "wound_type": "Bruises",
+      "riwayat_penyakit_any": ["Gangguan pembekuan darah"]
+    },
+    "then": {
+      "triage_level": "urgent-24h",
+      "recommendations": [
+        "Adanya gangguan pembekuan darah meningkatkan risiko perdarahan lanjutan.",
+        "Periksa ke tenaga medis dalam 24 jam."
+      ],
+      "warnings": [
+        "Jika memar meluas cepat, segera ke IGD."
+      ]
+    }
+  },
+
+  {
+    "id": "bruise_comorbid_diabetes_or_immunocompromised",
+    "scope": "Bruises",
+    "dimension": "comorbid",
+    "if": {
+      "wound_type": "Bruises",
+      "riwayat_penyakit_any": ["Diabetes", "Gangguan imun"]
+    },
+    "then": {
+      "triage_level": "urgent-24h",
+      "recommendations": [
+        "Diabetes atau gangguan imun dapat memperlambat penyembuhan.",
+        "Pertimbangkan pemeriksaan medis terutama jika memar tidak membaik."
+      ],
+      "warnings": [
+        "Waspadai tanda infeksi seperti nanah, bau, atau demam."
+      ]
+    }
+  },
+
+  {
+    "id": "bruise_overall_general_uncomplicated",
+    "scope": "Bruises",
+    "dimension": "overall",
+    "if": {
+      "wound_type": "Bruises"
+    },
+    "then": {
+      "triage_level": "self-care",
+      "recommendations": [
+        "Secara umum memar ringan dapat dirawat mandiri dengan kompres dingin, istirahat, dan proteksi dari benturan.",
+        "Kompres hangat boleh digunakan setelah pembengkakan berkurang."
+      ],
+      "warnings": [
+        "Jika memar muncul tiba-tiba tanpa sebab jelas atau sering berulang, lakukan pemeriksaan medis."
+      ],
+      "otc": [
+        "Parasetamol bila diperlukan untuk mengurangi nyeri."
+      ]
+    }
+  },
+
+  {
+    "id": "abrasion_size_small",
+    "scope": "Abrasions",
+    "dimension": "size",
+    "if": {
+      "wound_type": "Abrasions",
+      "ukuran_luka_in": ["<1 cm", "1–2 cm"]
+    },
+    "then": {
+      "triage_level": "self-care",
+      "recommendations": [
+        "Bersihkan luka dengan air mengalir atau saline untuk menghilangkan kotoran dan debu.",
+        "Gunakan sabun lembut di sekitar luka (bukan langsung di dasar luka) lalu bilas hingga bersih.",
+        "Setelah kering, tutup luka dengan plester atau kasa steril untuk melindungi dari gesekan."
+      ],
+      "otc": [
+        "Boleh gunakan larutan antiseptik yang aman pada kulit di sekitar luka sesuai petunjuk kemasan."
+      ],
+      "warnings": [
+        "Jangan menggosok luka dengan keras karena dapat menambah iritasi dan memperlambat penyembuhan.",
+        "Hindari meniup luka atau menyentuhnya dengan tangan yang kotor."
+      ]
+    }
+  },
+  {
+    "id": "abrasion_size_medium",
+    "scope": "Abrasions",
+    "dimension": "size",
+    "if": {
+      "wound_type": "Abrasions",
+      "ukuran_luka_in": ["3–5 cm"]
+    },
+    "then": {
+      "triage_level": "self-care",
+      "recommendations": [
+        "Bersihkan luka secara menyeluruh dengan air mengalir untuk mengurangi risiko infeksi.",
+        "Pastikan tidak ada sisa pasir atau kotoran yang tertinggal di luka.",
+        "Setelah dibersihkan, oleskan tipis salep antibiotik ringan jika tersedia lalu tutup dengan kasa steril."
+      ],
+      "otc": [
+        "Salep antibiotik topikal yang dijual bebas dapat digunakan tipis-tipis sesuai petunjuk kemasan."
+      ],
+      "warnings": [
+        "Jika setelah dibersihkan masih ada kotoran yang menempel kuat, sebaiknya periksa ke tenaga medis.",
+        "Pantau luka setiap hari; bila tampak makin merah, bengkak, atau sangat nyeri, segera konsultasikan."
+      ]
+    }
+  },
+  {
+    "id": "abrasion_size_large",
+    "scope": "Abrasions",
+    "dimension": "size",
+    "if": {
+      "wound_type": "Abrasions",
+      "ukuran_luka_in": [">5 cm"]
+    },
+    "then": {
+      "triage_level": "urgent-24h",
+      "recommendations": [
+        "Luka lecet yang luas memiliki risiko infeksi dan kehilangan cairan yang lebih besar.",
+        "Bersihkan dengan hati-hati menggunakan air mengalir, lalu tutup dengan balutan bersih dan tidak terlalu ketat.",
+        "Pertimbangkan untuk memeriksakan luka ke tenaga medis dalam 24 jam."
+      ],
+      "otc": [
+        "Bisa gunakan kasa steril dan perban yang dijual bebas untuk menutup luka sementara."
+      ],
+      "warnings": [
+        "Jika luka sangat luas, sangat nyeri, atau sulit dibersihkan, sebaiknya segera ke fasilitas kesehatan.",
+        "Hindari menggunakan obat-obatan kuat tanpa petunjuk dokter pada luka yang sangat luas."
+      ]
+    }
+  },
+
+  {
+    "id": "abrasion_duration_acute",
+    "scope": "Abrasions",
+    "dimension": "duration",
+    "if": {
+      "wound_type": "Abrasions",
+      "durasi_in": ["<1 hari", "1–3 hari"]
+    },
+    "then": {
+      "triage_level": "self-care",
+      "recommendations": [
+        "Dalam beberapa hari pertama, fokus pada menjaga luka tetap bersih dan tertutup.",
+        "Ganti balutan setiap hari atau jika balutan menjadi basah atau kotor."
+      ],
+      "warnings": [
+        "Jika dalam 2–3 hari luka tampak memburuk (lebih merah, bengkak, atau nyeri), pertimbangkan untuk periksa ke tenaga medis."
+      ]
+    }
+  },
+  {
+    "id": "abrasion_duration_subacute_chronic",
+    "scope": "Abrasions",
+    "dimension": "duration",
+    "if": {
+      "wound_type": "Abrasions",
+      "durasi_in": ["4–7 hari", ">1 minggu"]
+    },
+    "then": {
+      "triage_level": "urgent-24h",
+      "recommendations": [
+        "Luka lecet umumnya mulai membaik dalam beberapa hari; bila tidak membaik dalam 4–7 hari atau lebih, perlu evaluasi.",
+        "Konsultasikan ke tenaga medis untuk menyingkirkan infeksi atau gangguan penyembuhan."
+      ],
+      "warnings": [
+        "Jangan abaikan luka yang lama tidak sembuh, terutama bila disertai nyeri bertambah, bengkak, atau keluar cairan tidak normal."
+      ]
+    }
+  },
+
+  {
+    "id": "abrasion_symptom_none",
+    "scope": "Abrasions",
+    "dimension": "symptom",
+    "if": {
+      "wound_type": "Abrasions",
+      "gejala_tambahan_not_any": [
+        "Nanah",
+        "Bau tidak sedap",
+        "Demam",
+        "Perdarahan aktif",
+        "Bengkak atau kemerahan menyebar"
+      ]
+    },
+    "then": {
+      "triage_level": "self-care",
+      "recommendations": [
+        "Tidak adanya tanda infeksi menunjukkan luka kemungkinan masih dalam batas wajar dan dapat dirawat di rumah.",
+        "Lanjutkan perawatan luka dengan menjaga kebersihan dan mengganti balutan secara teratur."
+      ],
+      "warnings": [
+        "Tetap pantau luka; bila muncul nanah, bau tidak sedap, demam, atau kemerahan menyebar, segera periksakan."
+      ]
+    }
+  },
+  {
+    "id": "abrasion_symptom_dirty",
+    "scope": "Abrasions",
+    "dimension": "symptom",
+    "if": {
+      "wound_type": "Abrasions",
+      "gejala_tambahan_any": [
+        "Luka kotor",
+        "Ada pasir/kotoran"
+      ]
+    },
+    "then": {
+      "triage_level": "self-care",
+      "recommendations": [
+        "Bersihkan luka di bawah air mengalir hingga kotoran hilang sebanyak mungkin.",
+        "Jika perlu, gunakan kasa steril yang dibasahi saline untuk membantu mengangkat kotoran secara lembut."
+      ],
+      "warnings": [
+        "Jika kotoran sulit diangkat, atau kamu pernah tidak lengkap imunisasi tetanus, sebaiknya periksa ke tenaga medis.",
+        "Hindari mengorek luka dengan alat yang tidak steril karena dapat menyebabkan infeksi."
+      ]
+    }
+  },
+  {
+    "id": "abrasion_symptom_infection",
+    "scope": "Abrasions",
+    "dimension": "symptom",
+    "if": {
+      "wound_type": "Abrasions",
+      "gejala_tambahan_any": [
+        "Nanah",
+        "Bau tidak sedap",
+        "Demam",
+        "Perdarahan aktif",
+        "Bengkak atau kemerahan menyebar"
+      ]
+    },
+    "then": {
+      "triage_level": "urgent-24h",
+      "recommendations": [
+        "Gejala yang muncul mengarah ke kemungkinan infeksi pada luka.",
+        "Segera konsultasikan ke tenaga kesehatan untuk evaluasi dan penanganan lebih lanjut."
+      ],
+      "warnings": [
+        "Jika disertai demam tinggi, menggigil, atau rasa sakit yang berat, segera ke fasilitas kesehatan atau IGD."
+      ]
+    }
+  },
+
+  {
+    "id": "abrasion_comorbid_none",
+    "scope": "Abrasions",
+    "dimension": "comorbid",
+    "if": {
+      "wound_type": "Abrasions",
+      "riwayat_penyakit_not_any": [
+        "Diabetes",
+        "Gangguan imun",
+        "Penyakit kulit"
+      ]
+    },
+    "then": {
+      "triage_level": "self-care",
+      "recommendations": [
+        "Tidak adanya penyakit penyerta yang memengaruhi penyembuhan membuat luka lebih mungkin sembuh dengan baik.",
+        "Kamu dapat melanjutkan perawatan mandiri sambil memantau perubahan pada luka."
+      ],
+      "warnings": [
+        "Jika kamu kemudian mengetahui memiliki kondisi yang memengaruhi penyembuhan, seperti diabetes, diskusikan dengan tenaga medis."
+      ]
+    }
+  },
+  {
+    "id": "abrasion_comorbid_highrisk",
+    "scope": "Abrasions",
+    "dimension": "comorbid",
+    "if": {
+      "wound_type": "Abrasions",
+      "riwayat_penyakit_any": [
+        "Diabetes",
+        "Gangguan imun"
+      ]
+    },
+    "then": {
+      "triage_level": "urgent-24h",
+      "recommendations": [
+        "Kondisi seperti diabetes atau gangguan imun dapat memperlambat penyembuhan dan meningkatkan risiko infeksi.",
+        "Pertimbangkan untuk berkonsultasi ke tenaga medis, terutama bila luka tidak membaik atau tampak memburuk."
+      ],
+      "warnings": [
+        "Segera periksakan luka bila tampak menghitam, sangat nyeri, atau disertai demam."
+      ]
+    }
+  },
+
+  {
+    "id": "abrasion_overall_general",
+    "scope": "Abrasions",
+    "dimension": "overall",
+    "if": {
+      "wound_type": "Abrasions"
+    },
+    "then": {
+      "triage_level": "self-care",
+      "recommendations": [
+        "Luka lecet superfisial umumnya sembuh dalam 2–5 hari bila dirawat dengan bersih dan tertutup.",
+        "Menjaga pola makan yang baik dan cukup cairan dapat membantu proses penyembuhan."
+      ],
+      "warnings": [
+        "Jika luka justru membesar, sangat nyeri, atau disertai gejala umum seperti demam, jangan tunda untuk memeriksakan diri."
+      ]
+    }
+  },
+
+
+
+
+  {
+    "id": "laceration_size_small",
+    "scope": "Lacerations",
+    "dimension": "size",
+    "if": {
+      "wound_type": "Lacerations",
+      "ukuran_luka_in": ["<1 cm", "1–2 cm"]
+    },
+    "then": {
+      "triage_level": "self-care",
+      "recommendations": [
+        "Bersihkan luka robek kecil dengan air mengalir untuk menghilangkan darah dan kotoran.",
+        "Tekan perlahan dengan kain atau kasa bersih selama beberapa menit untuk membantu menghentikan perdarahan ringan.",
+        "Setelah perdarahan berhenti, tutup luka dengan plester atau kasa steril."
+      ],
+      "otc": [
+        "Boleh gunakan larutan antiseptik ringan di sekitar luka sesuai petunjuk kemasan."
+      ],
+      "warnings": [
+        "Jika perdarahan tidak berhenti setelah beberapa menit ditekan, segera periksakan ke tenaga medis.",
+        "Hindari menyentuh luka dengan tangan yang kotor."
+      ]
+    }
+  },
+  {
+    "id": "laceration_size_medium",
+    "scope": "Lacerations",
+    "dimension": "size",
+    "if": {
+      "wound_type": "Lacerations",
+      "ukuran_luka_in": ["3–5 cm"]
+    },
+    "then": {
+      "triage_level": "urgent-24h",
+      "recommendations": [
+        "Luka robek dengan panjang 3–5 cm berisiko memerlukan penjahitan atau penilaian lebih lanjut.",
+        "Bersihkan perlahan dengan air mengalir jika perdarahan tidak terlalu aktif, kemudian tutup dengan balutan bersih.",
+        "Segera pertimbangkan untuk memeriksakan luka ke tenaga medis dalam 24 jam."
+      ],
+      "warnings": [
+        "Jangan mencoba menutup luka yang cukup lebar dengan lem atau bahan lain tanpa petunjuk tenaga kesehatan.",
+        "Jika perdarahan sulit dikendalikan, segera cari pertolongan medis."
+      ]
+    }
+  },
+  {
+    "id": "laceration_size_large",
+    "scope": "Lacerations",
+    "dimension": "size",
+    "if": {
+      "wound_type": "Lacerations",
+      "ukuran_luka_in": [">5 cm"]
+    },
+    "then": {
+      "triage_level": "emergency-now",
+      "recommendations": [
+        "Luka robek yang sangat panjang atau lebar berisiko tinggi membutuhkan penjahitan dan evaluasi segera.",
+        "Tekan luka dengan kasa atau kain bersih untuk membantu menghentikan perdarahan sambil menuju fasilitas kesehatan.",
+        "Segera periksakan diri ke IGD atau fasilitas kesehatan terdekat."
+      ],
+      "warnings": [
+        "Jangan lepaskan balutan terlalu sering; jika darah merembes, tambahkan lapisan balutan di atasnya sambil tetap menekan.",
+        "Jika luka mengenai wajah, sendi, atau tampak sangat dalam, jangan menunda pemeriksaan."
+      ]
+    }
+  },
+
+  {
+    "id": "laceration_duration_acute",
+    "scope": "Lacerations",
+    "dimension": "duration",
+    "if": {
+      "wound_type": "Lacerations",
+      "durasi_in": ["<1 hari", "1–3 hari"]
+    },
+    "then": {
+      "triage_level": "self-care",
+      "recommendations": [
+        "Pada beberapa hari pertama, fokus pada menghentikan perdarahan, menjaga luka bersih, dan mengganti balutan secara teratur.",
+        "Amati apakah tepi luka tampak menyatu dengan baik atau justru melebar."
+      ],
+      "warnings": [
+        "Jika tepi luka tampak semakin berjauhan, atau darah terus menetes, segera konsultasikan ke tenaga medis."
+      ]
+    }
+  },
+  {
+    "id": "laceration_duration_subacute_chronic",
+    "scope": "Lacerations",
+    "dimension": "duration",
+    "if": {
+      "wound_type": "Lacerations",
+      "durasi_in": ["4–7 hari", ">1 minggu"]
+    },
+    "then": {
+      "triage_level": "urgent-24h",
+      "recommendations": [
+        "Luka robek biasanya mulai menunjukkan tanda membaik dalam beberapa hari.",
+        "Jika luka sudah berlangsung 4–7 hari atau lebih namun tampak merah, nyeri, atau belum menutup, diperlukan evaluasi medis."
+      ],
+      "warnings": [
+        "Jangan abaikan luka yang lama tidak sembuh atau tampak memburuk, karena bisa mengarah ke infeksi atau gangguan penyembuhan."
+      ]
+    }
+  },
+
+  {
+    "id": "laceration_symptom_none",
+    "scope": "Lacerations",
+    "dimension": "symptom",
+    "if": {
+      "wound_type": "Lacerations",
+      "gejala_tambahan_not_any": [
+        "Perdarahan aktif",
+        "Nanah",
+        "Bau tidak sedap",
+        "Demam",
+        "Bengkak atau kemerahan menyebar",
+        "Nyeri hebat"
+      ]
+    },
+    "then": {
+      "triage_level": "self-care",
+      "recommendations": [
+        "Tidak adanya tanda infeksi atau perdarahan berat menunjukkan luka masih dalam batas wajar.",
+        "Lanjutkan perawatan luka dengan menjaga kebersihan dan mengganti balutan bila kotor atau basah."
+      ],
+      "warnings": [
+        "Tetap pantau; bila muncul nanah, bau tidak sedap, demam, atau nyeri memberat, segera periksakan diri."
+      ]
+    }
+  },
+  {
+    "id": "laceration_symptom_severe_pain",
+    "scope": "Lacerations",
+    "dimension": "symptom",
+    "if": {
+      "wound_type": "Lacerations",
+      "gejala_tambahan_any": ["Nyeri hebat"]
+    },
+    "then": {
+      "triage_level": "urgent-24h",
+      "recommendations": [
+        "Nyeri hebat pada luka robek dapat menandakan cedera jaringan yang lebih dalam atau infeksi awal.",
+        "Pertimbangkan untuk berkonsultasi dengan tenaga medis dalam 24 jam untuk evaluasi."
+      ],
+      "warnings": [
+        "Jika nyeri semakin berat, sulit menggerakkan bagian yang terluka, atau disertai demam, segera ke fasilitas kesehatan."
+      ]
+    }
+  },
+  {
+    "id": "laceration_symptom_active_bleeding",
+    "scope": "Lacerations",
+    "dimension": "symptom",
+    "if": {
+      "wound_type": "Lacerations",
+      "gejala_tambahan_any": ["Perdarahan aktif"]
+    },
+    "then": {
+      "triage_level": "emergency-now",
+      "recommendations": [
+        "Perdarahan aktif pada luka robek memerlukan penanganan segera.",
+        "Tekan kuat luka dengan kain atau kasa bersih dan segera menuju IGD atau fasilitas kesehatan."
+      ],
+      "warnings": [
+        "Jika darah mengalir deras atau tidak berhenti setelah 10–15 menit ditekan, jangan tunda untuk mencari pertolongan medis segera."
+      ]
+    }
+  },
+  {
+    "id": "laceration_symptom_infection",
+    "scope": "Lacerations",
+    "dimension": "symptom",
+    "if": {
+      "wound_type": "Lacerations",
+      "gejala_tambahan_any": [
+        "Nanah",
+        "Bau tidak sedap",
+        "Demam",
+        "Bengkak atau kemerahan menyebar"
+      ]
+    },
+    "then": {
+      "triage_level": "urgent-24h",
+      "recommendations": [
+        "Gejala seperti nanah, bau tidak sedap, demam, atau kemerahan menyebar mengarah ke infeksi pada luka.",
+        "Segera konsultasikan ke tenaga kesehatan untuk penilaian dan kemungkinan pemberian antibiotik."
+      ],
+      "warnings": [
+        "Jika disertai demam tinggi, menggigil, atau merasa sangat lemah, segera ke IGD."
+      ]
+    }
+  },
+  {
+    "id": "laceration_symptom_dirty",
+    "scope": "Lacerations",
+    "dimension": "symptom",
+    "if": {
+      "wound_type": "Lacerations",
+      "gejala_tambahan_any": [
+        "Luka kotor",
+        "Ada pasir/kotoran"
+      ]
+    },
+    "then": {
+      "triage_level": "urgent-24h",
+      "recommendations": [
+        "Luka robek yang kotor memiliki risiko infeksi dan mungkin memerlukan pembersihan lebih lanjut.",
+        "Bersihkan lembut dengan air mengalir; bila kotoran sulit hilang atau luka dalam, sebaiknya segera periksa ke tenaga medis untuk pembersihan dan penilaian tetanus."
+      ],
+      "warnings": [
+        "Jangan mengorek luka dengan benda tajam atau tidak steril karena dapat memperparah cedera dan infeksi."
+      ]
+    }
+  },
+
+  {
+    "id": "laceration_comorbid_none",
+    "scope": "Lacerations",
+    "dimension": "comorbid",
+    "if": {
+      "wound_type": "Lacerations",
+      "riwayat_penyakit_not_any": [
+        "Diabetes",
+        "Gangguan imun",
+        "Gangguan pembekuan darah"
+      ]
+    },
+    "then": {
+      "triage_level": "self-care",
+      "recommendations": [
+        "Tidak adanya penyakit penyerta yang memengaruhi pembekuan darah atau daya tahan tubuh membuat penyembuhan luka lebih mungkin berjalan baik."
+      ],
+      "warnings": [
+        "Tetap pantau luka; bila penyembuhan terasa sangat lambat, pertimbangkan untuk berdiskusi dengan tenaga medis."
+      ]
+    }
+  },
+  {
+    "id": "laceration_comorbid_bleeding_disorder",
+    "scope": "Lacerations",
+    "dimension": "comorbid",
+    "if": {
+      "wound_type": "Lacerations",
+      "riwayat_penyakit_any": ["Gangguan pembekuan darah"]
+    },
+    "then": {
+      "triage_level": "emergency-now",
+      "recommendations": [
+        "Adanya gangguan pembekuan darah membuat perdarahan dari luka robek lebih berisiko.",
+        "Segera periksakan luka ke fasilitas kesehatan untuk penanganan dan pemantauan."
+      ],
+      "warnings": [
+        "Jika perdarahan sulit dihentikan atau muncul perdarahan di tempat lain (misalnya mimisan, gusi berdarah), segera ke IGD."
+      ]
+    }
+  },
+  {
+    "id": "laceration_comorbid_diabetes_or_immunocompromised",
+    "scope": "Lacerations",
+    "dimension": "comorbid",
+    "if": {
+      "wound_type": "Lacerations",
+      "riwayat_penyakit_any": [
+        "Diabetes",
+        "Gangguan imun"
+      ]
+    },
+    "then": {
+      "triage_level": "urgent-24h",
+      "recommendations": [
+        "Pada kondisi seperti diabetes atau gangguan imun, penyembuhan luka dapat lebih lambat dan risiko infeksi meningkat.",
+        "Pertimbangkan untuk berkonsultasi ke tenaga medis, terutama bila luka tampak tidak membaik."
+      ],
+      "warnings": [
+        "Segera periksakan luka bila tampak memburuk, muncul nanah, atau disertai demam."
+      ]
+    }
+  },
+
+  {
+    "id": "laceration_overall_general",
+    "scope": "Lacerations",
+    "dimension": "overall",
+    "if": {
+      "wound_type": "Lacerations"
+    },
+    "then": {
+      "triage_level": "self-care",
+      "recommendations": [
+        "Luka robek ringan dengan perdarahan terkontrol dan tanpa tanda infeksi sering kali dapat dirawat di rumah dengan pembersihan dan balutan yang baik.",
+        "Menjaga pola makan seimbang dan cukup cairan dapat membantu proses penyembuhan."
+      ],
+      "warnings": [
+        "Jika luka tampak semakin lebar, sangat nyeri, atau muncul tanda infeksi, jangan tunda untuk memeriksakan diri."
+      ]
+    }
+  },
+
+
+
+
+  {
+    "id": "burn_size_small",
+    "scope": "Burns",
+    "dimension": "size",
+    "if": {
+      "wound_type": "Burns",
+      "ukuran_luka_in": ["<1 cm", "1–2 cm"]
+    },
+    "then": {
+      "triage_level": "self-care",
+      "recommendations": [
+        "Segera alirkan air mengalir bersih pada area luka bakar selama sekitar 20 menit untuk membantu menurunkan suhu jaringan.",
+        "Setelah itu, keringkan perlahan dan biarkan luka terbuka atau tutup tipis dengan kasa steril jika perlu."
+      ],
+      "otc": [
+        "Boleh menggunakan salep atau gel pendingin luka bakar ringan yang dijual bebas, sesuai petunjuk kemasan."
+      ],
+      "warnings": [
+        "Jangan mengoleskan pasta gigi, mentega, minyak, atau bahan rumah tangga lain pada luka bakar karena dapat mengiritasi kulit.",
+        "Hindari memecahkan lepuh (jika ada), karena meningkatkan risiko infeksi."
+      ]
+    }
+  },
+  {
+    "id": "burn_size_medium",
+    "scope": "Burns",
+    "dimension": "size",
+    "if": {
+      "wound_type": "Burns",
+      "ukuran_luka_in": ["3–5 cm"]
+    },
+    "then": {
+      "triage_level": "urgent-24h",
+      "recommendations": [
+        "Luka bakar dengan luas sedang sebaiknya dinilai oleh tenaga medis, terutama bila mengenai area penting seperti wajah, tangan, kaki, atau sendi.",
+        "Lakukan pendinginan awal dengan air mengalir selama sekitar 20 menit, lalu tutup luka dengan balutan bersih yang tidak melekat."
+      ],
+      "otc": [
+        "Obat pereda nyeri seperti parasetamol dapat digunakan bila diperlukan, mengikuti aturan pakai pada kemasan."
+      ],
+      "warnings": [
+        "Jangan menempelkan es secara langsung pada kulit yang terbakar karena dapat menyebabkan kerusakan jaringan tambahan.",
+        "Jika timbul lepuh yang besar, nyeri hebat, atau kesulitan menggerakkan bagian yang terbakar, segera periksakan ke tenaga medis."
+      ]
+    }
+  },
+  {
+    "id": "burn_size_large",
+    "scope": "Burns",
+    "dimension": "size",
+    "if": {
+      "wound_type": "Burns",
+      "ukuran_luka_in": [">5 cm"]
+    },
+    "then": {
+      "triage_level": "emergency-now",
+      "recommendations": [
+        "Luka bakar yang luas memiliki risiko gangguan cairan tubuh, infeksi, dan komplikasi lain sehingga perlu penanganan segera.",
+        "Jaga luka tetap bersih dengan menutupnya menggunakan kain atau kasa bersih yang tidak melekat sambil menuju fasilitas kesehatan.",
+        "Jika memungkinkan, posisikan bagian tubuh yang terbakar sedikit lebih tinggi untuk mengurangi bengkak."
+      ],
+      "warnings": [
+        "Jangan menunda mencari pertolongan medis pada luka bakar luas, terutama bila mengenai wajah, tangan, kaki, alat kelamin, atau area sendi.",
+        "Jika korban tampak sesak napas, bingung, atau sangat lemah, segera ke IGD."
+      ]
+    }
+  },
+
+  {
+    "id": "burn_duration_acute",
+    "scope": "Burns",
+    "dimension": "duration",
+    "if": {
+      "wound_type": "Burns",
+      "durasi_in": ["<1 hari", "1–3 hari"]
+    },
+    "then": {
+      "triage_level": "self-care",
+      "recommendations": [
+        "Pada fase awal, fokus pada pendinginan luka bakar, menjaga kebersihan, dan melindungi kulit dari gesekan.",
+        "Ganti balutan jika basah, kotor, atau terasa tidak nyaman."
+      ],
+      "warnings": [
+        "Jika dalam beberapa hari pertama rasa nyeri bertambah berat, luka tampak semakin merah atau bengkak, segera konsultasikan ke tenaga medis."
+      ]
+    }
+  },
+  {
+    "id": "burn_duration_subacute_chronic",
+    "scope": "Burns",
+    "dimension": "duration",
+    "if": {
+      "wound_type": "Burns",
+      "durasi_in": ["4–7 hari", ">1 minggu"]
+    },
+    "then": {
+      "triage_level": "urgent-24h",
+      "recommendations": [
+        "Luka bakar superfisial biasanya mulai membaik dalam beberapa hari.",
+        "Jika sudah berlangsung 4–7 hari atau lebih tetapi luka tampak tidak sembuh, menghitam, atau muncul luka baru, perlu evaluasi medis."
+      ],
+      "warnings": [
+        "Jangan abaikan luka bakar yang tidak membaik atau tampak memburuk, karena bisa menandakan infeksi atau kerusakan jaringan yang lebih dalam."
+      ]
+    }
+  },
+
+  {
+    "id": "burn_symptom_none",
+    "scope": "Burns",
+    "dimension": "symptom",
+    "if": {
+      "wound_type": "Burns",
+      "gejala_tambahan_not_any": [
+        "Nanah",
+        "Bau tidak sedap",
+        "Demam",
+        "Perdarahan aktif",
+        "Bengkak atau kemerahan menyebar",
+        "Nyeri hebat"
+      ]
+    },
+    "then": {
+      "triage_level": "self-care",
+      "recommendations": [
+        "Tidak adanya tanda infeksi atau nyeri berat menunjukkan luka bakar kemungkinan masih dalam kategori ringan.",
+        "Lanjutkan perawatan mandiri dengan menjaga luka tetap bersih dan terlindungi."
+      ],
+      "warnings": [
+        "Tetap pantau kondisi; bila muncul nanah, bau tidak sedap, kemerahan menyebar, atau demam, segera periksakan diri."
+      ]
+    }
+  },
+  {
+    "id": "burn_symptom_severe_pain",
+    "scope": "Burns",
+    "dimension": "symptom",
+    "if": {
+      "wound_type": "Burns",
+      "gejala_tambahan_any": ["Nyeri hebat"]
+    },
+    "then": {
+      "triage_level": "urgent-24h",
+      "recommendations": [
+        "Nyeri hebat pada luka bakar dapat menandakan kedalaman luka yang lebih serius.",
+        "Pertimbangkan untuk berkonsultasi ke tenaga medis dalam 24 jam untuk evaluasi dan pengelolaan nyeri."
+      ],
+      "otc": [
+        "Parasetamol dapat digunakan untuk membantu mengurangi nyeri, sesuai dosis yang tertera pada kemasan."
+      ],
+      "warnings": [
+        "Jika nyeri tidak membaik meskipun sudah minum obat nyeri, atau disertai demam, segera ke fasilitas kesehatan."
+      ]
+    }
+  },
+  {
+    "id": "burn_symptom_infection",
+    "scope": "Burns",
+    "dimension": "symptom",
+    "if": {
+      "wound_type": "Burns",
+      "gejala_tambahan_any": [
+        "Nanah",
+        "Bau tidak sedap",
+        "Demam",
+        "Bengkak atau kemerahan menyebar"
+      ]
+    },
+    "then": {
+      "triage_level": "urgent-24h",
+      "recommendations": [
+        "Gejala seperti nanah, bau tidak sedap, demam, atau kemerahan menyebar mengarah pada infeksi luka bakar.",
+        "Segera konsultasikan ke tenaga kesehatan untuk penilaian dan kemungkinan pemberian antibiotik."
+      ],
+      "warnings": [
+        "Jika disertai demam tinggi, menggigil, atau rasa lemas berat, sebaiknya segera ke IGD."
+      ]
+    }
+  },
+  {
+    "id": "burn_symptom_active_bleeding",
+    "scope": "Burns",
+    "dimension": "symptom",
+    "if": {
+      "wound_type": "Burns",
+      "gejala_tambahan_any": ["Perdarahan aktif"]
+    },
+    "then": {
+      "triage_level": "emergency-now",
+      "recommendations": [
+        "Perdarahan aktif pada area luka bakar dapat menandakan kerusakan jaringan yang cukup dalam.",
+        "Tekan perlahan dengan kasa bersih dan segera menuju fasilitas kesehatan."
+      ],
+      "warnings": [
+        "Jika darah sulit berhenti atau mengalir deras, jangan menunda untuk ke IGD."
+      ]
+    }
+  },
+
+  {
+    "id": "burn_comorbid_none",
+    "scope": "Burns",
+    "dimension": "comorbid",
+    "if": {
+      "wound_type": "Burns",
+      "riwayat_penyakit_not_any": [
+        "Diabetes",
+        "Gangguan imun",
+        "Penyakit kulit"
+      ]
+    },
+    "then": {
+      "triage_level": "self-care",
+      "recommendations": [
+        "Tidak adanya penyakit penyerta yang mengganggu penyembuhan membuat luka bakar ringan lebih mungkin sembuh dengan baik.",
+        "Perawatan mandiri dapat dilanjutkan sambil memantau tanda-tanda infeksi."
+      ],
+      "warnings": [
+        "Jika di kemudian hari kamu mengetahui memiliki kondisi yang memengaruhi penyembuhan, konsultasikan pengelolaan luka dengan tenaga kesehatan."
+      ]
+    }
+  },
+  {
+    "id": "burn_comorbid_highrisk",
+    "scope": "Burns",
+    "dimension": "comorbid",
+    "if": {
+      "wound_type": "Burns",
+      "riwayat_penyakit_any": [
+        "Diabetes",
+        "Gangguan imun"
+      ]
+    },
+    "then": {
+      "triage_level": "urgent-24h",
+      "recommendations": [
+        "Pada kondisi seperti diabetes atau gangguan imun, penyembuhan luka bakar dapat berlangsung lebih lambat dan risiko infeksi meningkat.",
+        "Pertimbangkan untuk berkonsultasi dengan tenaga medis meski luka tampak ringan, terutama bila tidak cepat membaik."
+      ],
+      "warnings": [
+        "Segera periksakan luka bila tampak memburuk, muncul nanah, atau disertai demam."
+      ]
+    }
+  },
+
+  {
+    "id": "burn_overall_general",
+    "scope": "Burns",
+    "dimension": "overall",
+    "if": {
+      "wound_type": "Burns"
+    },
+    "then": {
+      "triage_level": "self-care",
+      "recommendations": [
+        "Luka bakar derajat ringan yang terbatas dan tidak menunjukkan tanda infeksi umumnya dapat dirawat di rumah dengan pendinginan awal, menjaga kebersihan, dan balutan yang sesuai.",
+        "Menghindari paparan panas atau gesekan berulang pada area luka dapat membantu penyembuhan."
+      ],
+      "warnings": [
+        "Jika luas luka bakar besar, mengenai wajah, tangan, kaki, area genital, atau disertai gejala umum yang berat, jangan ragu untuk segera mencari pertolongan medis."
+      ]
+    }
+  },
+
+
+    {
+    "id": "cut_size_small",
+    "scope": "Cut",
+    "dimension": "size",
+    "if": {
+      "wound_type": "Cut",
+      "ukuran_luka_in": ["<1 cm", "1–2 cm"]
+    },
+    "then": {
+      "triage_level": "self-care",
+      "recommendations": [
+        "Bersihkan luka sayat kecil dengan air mengalir untuk menghilangkan darah dan kotoran.",
+        "Tekan perlahan area luka menggunakan kain atau kasa bersih selama beberapa menit untuk menghentikan perdarahan.",
+        "Setelah perdarahan berhenti, oleskan antiseptik ringan dan tutup luka dengan plester atau kasa steril."
+      ],
+      "otc": [
+        "Antiseptik ringan seperti povidone-iodine atau chlorhexidine (gunakan tipis saja)."
+      ],
+      "warnings": [
+        "Jangan menyentuh luka dengan tangan kotor.",
+        "Jika perdarahan tidak berhenti setelah 5–10 menit ditekan, segera periksakan."
+      ]
+    }
+  },
+
+  {
+    "id": "cut_size_medium",
+    "scope": "Cut",
+    "dimension": "size",
+    "if": {
+      "wound_type": "Cut",
+      "ukuran_luka_in": ["3–5 cm"]
+    },
+    "then": {
+      "triage_level": "urgent-24h",
+      "recommendations": [
+        "Luka sayat dengan panjang 3–5 cm mungkin memerlukan penjahitan atau steri-strip.",
+        "Tekan luka perlahan dengan kasa bersih untuk menghentikan perdarahan.",
+        "Segera pertimbangkan untuk memeriksakan luka dalam 24 jam untuk mencegah infeksi dan memastikan tepi luka menyatu."
+      ],
+      "warnings": [
+        "Jangan mencoba menutup luka lebar tanpa panduan tenaga medis.",
+        "Jika luka tampak menganga atau darah terus menetes, segera ke fasilitas kesehatan."
+      ]
+    }
+  },
+
+  {
+    "id": "cut_size_large",
+    "scope": "Cut",
+    "dimension": "size",
+    "if": {
+      "wound_type": "Cut",
+      "ukuran_luka_in": [">5 cm"]
+    },
+    "then": {
+      "triage_level": "emergency-now",
+      "recommendations": [
+        "Luka sayat yang panjang atau sangat dalam berisiko tinggi memerlukan penjahitan dan evaluasi medis segera.",
+        "Tekan luka menggunakan kasa atau kain bersih sambil menuju IGD.",
+        "Jaga luka tetap tertutup dan jangan lepaskan balutan terlalu sering untuk menghindari perdarahan berulang."
+      ],
+      "warnings": [
+        "Cari bantuan medis segera jika perdarahan deras atau tidak berhenti setelah 10–15 menit ditekan.",
+        "Jika luka mengenai wajah, sendi, tendon, atau otot terlihat, segera ke IGD."
+      ]
+    }
+  },
+
+  {
+    "id": "cut_duration_acute",
+    "scope": "Cut",
+    "dimension": "duration",
+    "if": {
+      "wound_type": "Cut",
+      "durasi_in": ["<1 hari", "1–3 hari"]
+    },
+    "then": {
+      "triage_level": "self-care",
+      "recommendations": [
+        "Pada fase awal, fokus pada menghentikan perdarahan dan menjaga kebersihan luka.",
+        "Ganti balutan setiap hari atau jika basah/kotor."
+      ],
+      "warnings": [
+        "Jika tepi luka semakin melebar atau perdarahan sulit berhenti, segera konsultasikan."
+      ]
+    }
+  },
+
+  {
+    "id": "cut_duration_chronic",
+    "scope": "Cut",
+    "dimension": "duration",
+    "if": {
+      "wound_type": "Cut",
+      "durasi_in": ["4–7 hari", ">1 minggu"]
+    },
+    "then": {
+      "triage_level": "urgent-24h",
+      "recommendations": [
+        "Luka sayat biasanya mulai membaik dalam beberapa hari.",
+        "Jika luka telah berlangsung lebih dari 4 hari tanpa penyembuhan atau malah memburuk, evaluasi medis diperlukan."
+      ],
+      "warnings": [
+        "Luka sayat yang tidak menutup atau tampak terus merah/bengkak bisa menandakan infeksi."
+      ]
+    }
+  },
+
+  {
+    "id": "cut_symptom_none",
+    "scope": "Cut",
+    "dimension": "symptom",
+    "if": {
+      "wound_type": "Cut",
+      "gejala_tambahan_not_any": [
+        "Perdarahan aktif",
+        "Nanah",
+        "Bau tidak sedap",
+        "Demam",
+        "Bengkak atau kemerahan menyebar",
+        "Nyeri hebat"
+      ]
+    },
+    "then": {
+      "triage_level": "self-care",
+      "recommendations": [
+        "Tidak adanya tanda infeksi atau perdarahan berat menunjukkan luka masih dalam kategori ringan.",
+        "Lanjutkan perawatan mandiri seperti membersihkan dan menutup luka."
+      ],
+      "warnings": [
+        "Tetap pantau kondisi; infeksi dapat muncul setelah beberapa hari."
+      ]
+    }
+  },
+
+  {
+    "id": "cut_symptom_severe_pain",
+    "scope": "Cut",
+    "dimension": "symptom",
+    "if": {
+      "wound_type": "Cut",
+      "gejala_tambahan_any": ["Nyeri hebat"]
+    },
+    "then": {
+      "triage_level": "urgent-24h",
+      "recommendations": [
+        "Nyeri hebat dapat menandakan cedera lebih dalam pada jaringan atau infeksi awal.",
+        "Pertimbangkan untuk periksa ke tenaga medis dalam 24 jam."
+      ],
+      "otc": [
+        "Parasetamol dapat digunakan untuk membantu meredakan nyeri sesuai dosis."
+      ],
+      "warnings": [
+        "Jika nyeri bertambah parah atau disertai demam, segera cari pertolongan medis."
+      ]
+    }
+  },
+
+  {
+    "id": "cut_symptom_infection",
+    "scope": "Cut",
+    "dimension": "symptom",
+    "if": {
+      "wound_type": "Cut",
+      "gejala_tambahan_any": [
+        "Nanah",
+        "Bau tidak sedap",
+        "Demam",
+        "Bengkak atau kemerahan menyebar"
+      ]
+    },
+    "then": {
+      "triage_level": "urgent-24h",
+      "recommendations": [
+        "Gejala tersebut menunjukkan adanya infeksi pada luka sayat.",
+        "Segera konsultasikan ke tenaga kesehatan untuk penanganan lebih lanjut."
+      ],
+      "warnings": [
+        "Jika infeksi disertai demam tinggi atau menggigil, segera ke IGD."
+      ]
+    }
+  },
+
+  {
+    "id": "cut_symptom_active_bleeding",
+    "scope": "Cut",
+    "dimension": "symptom",
+    "if": {
+      "wound_type": "Cut",
+      "gejala_tambahan_any": ["Perdarahan aktif"]
+    },
+    "then": {
+      "triage_level": "emergency-now",
+      "recommendations": [
+        "Perdarahan aktif membutuhkan penanganan segera.",
+        "Tekan luka dengan kain atau kasa bersih dan segera menuju IGD."
+      ],
+      "warnings": [
+        "Jika darah mengalir deras atau tidak berhenti setelah 10–15 menit ditekan, jangan tunda untuk ke IGD."
+      ]
+    }
+  },
+
+  {
+    "id": "cut_comorbid_none",
+    "scope": "Cut",
+    "dimension": "comorbid",
+    "if": {
+      "wound_type": "Cut",
+      "riwayat_penyakit_not_any": [
+        "Diabetes",
+        "Gangguan imun",
+        "Gangguan pembekuan darah"
+      ]
+    },
+    "then": {
+      "triage_level": "self-care",
+      "recommendations": [
+        "Tidak ada penyakit penyerta yang mengganggu penyembuhan, sehingga luka sayat biasa dapat sembuh baik."
+      ],
+      "warnings": [
+        "Tetap pantau; bila penyembuhan lambat atau muncul gejala infeksi, segera konsultasikan."
+      ]
+    }
+  },
+
+  {
+    "id": "cut_comorbid_highrisk",
+    "scope": "Cut",
+    "dimension": "comorbid",
+    "if": {
+      "wound_type": "Cut",
+      "riwayat_penyakit_any": [
+        "Diabetes",
+        "Gangguan imun"
+      ]
+    },
+    "then": {
+      "triage_level": "urgent-24h",
+      "recommendations": [
+        "Kondisi seperti diabetes atau imunitas rendah dapat memperlambat penyembuhan luka sayat dan meningkatkan risiko infeksi.",
+        "Pertimbangkan untuk konsultasi walaupun luka tampak ringan."
+      ],
+      "warnings": [
+        "Jika luka tampak menghitam, bernanah, atau sangat nyeri, segera ke fasilitas kesehatan."
+      ]
+    }
+  },
+
+  {
+    "id": "cut_comorbid_bleeding_disorder",
+    "scope": "Cut",
+    "dimension": "comorbid",
+    "if": {
+      "wound_type": "Cut",
+      "riwayat_penyakit_any": ["Gangguan pembekuan darah"]
+    },
+    "then": {
+      "triage_level": "emergency-now",
+      "recommendations": [
+        "Gangguan pembekuan darah membuat luka sayat berisiko mengalami perdarahan berkepanjangan.",
+        "Segera periksakan ke fasilitas kesehatan untuk mengontrol perdarahan dan memantau kondisi."
+      ],
+      "warnings": [
+        "Jika perdarahan tidak berhenti dengan tekanan langsung, segera ke IGD."
+      ]
+    }
+  },
+
+  {
+    "id": "cut_overall_general",
+    "scope": "Cut",
+    "dimension": "overall",
+    "if": {
+      "wound_type": "Cut"
+    },
+    "then": {
+      "triage_level": "self-care",
+      "recommendations": [
+        "Luka sayat ringan dapat dirawat di rumah dengan menjaga kebersihan, menutup luka, dan memantau tanda infeksi.",
+        "Nutrisi cukup dan hidrasi membantu proses penyembuhan."
+      ],
+      "warnings": [
+        "Jika luka tampak melebar, sangat nyeri, atau muncul gejala infeksi, jangan tunda periksa ke tenaga medis."
+      ]
+    }
+  }
+
+]

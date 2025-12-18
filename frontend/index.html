@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="id">
+
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>WoundCare Treatment</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <div class="app">
+        <div class="app-header">
+            <div class="brand-row">
+                <div class="brand-avatar">+</div>
+                <div>
+                    <div class="brand-text-main">WoundCare Treatment</div>
+                    <div class="brand-text-sub">Asisten digital untuk skrining awal dan edukasi luka</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="wrap">
+            <div class="card">
+                <div class="chat-header">
+                    <div class="chat-header-avatar">🤖</div>
+                    <div>
+                        <div class="chat-header-text-main">Wounder Bro..</div>
+                        <div class="chat-header-text-sub">Tidak menggantikan pemeriksaan langsung tenaga medis</div>
+                    </div>
+                </div>
+
+                <div id="chat" class="chat"></div>
+
+                <div id="typing" class="typing hidden">
+                    <div class="loading-pill">
+                        <span>Bot sedang mengetik</span>
+                        <div class="dot"></div>
+                        <div class="dot"></div>
+                        <div class="dot"></div>
+                    </div>
+                </div>
+
+                <!-- step: name -->
+                <div id="nameRow" class="row row-full">
+                    <input id="nameInput" type="text" placeholder="Tulis nama kamu..." />
+                    <button id="nameBtn">Kirim</button>
+                </div>
+
+                <!-- step: age -->
+                <div id="ageRow" class="row row-full hidden">
+                    <input id="ageInput" type="number" min="0" max="120" placeholder="Usia kamu..." />
+                    <button id="ageBtn">Kirim</button>
+                </div>
+
+                <!-- step: upload -->
+                <div id="uploadRow" class="row row-full hidden">
+                    <input id="fileInput" type="file" accept="image/png,image/jpeg" />
+                    <button id="uploadBtn">Analisis Gambar</button>
+                </div>
+
+                <!-- dynamic question area -->
+                <div id="qRow" class="row row-full hidden"></div>
+
+                <div id="loadingRow" class="row row-full hidden">
+                    <span class="loading-pill">
+                        <span>⏳ Sedang menganalisis gambar...</span>
+                    </span>
+                </div>
+            </div>
+
+            <div class="muted info-bar">
+                <span class="info-badge">API predict: <code id="apiUrlText"></code></span>
+                <span class="info-badge">API recommend: <code id="recUrlText"></code></span>
+                <span class="info-badge">Questions: <code id="qUrlText"></code></span>
+                <span class="info-badge">Catatan: hasil ini bersifat edukatif, bukan diagnosis pasti.</span>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>

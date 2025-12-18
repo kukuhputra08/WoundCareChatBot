@@ -1,0 +1,560 @@
+:root {
+    --bg: #050816;
+    --fg: #e5e7eb;
+    --fg-soft: #9ca3af;
+    --accent: #38bdf8;
+    --accent-soft: rgba(56, 189, 248, 0.15);
+    --accent-strong: #0ea5e9;
+    --bot-bubble: rgba(15, 23, 42, 0.92);
+    --user-bubble: #34c2ff;
+    --border-soft: rgba(148, 163, 184, 0.35);
+    --danger: #f97373;
+    --card-bg: rgba(15, 23, 42, 0.88);
+}
+
+/* ========== GLOBAL ========== */
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+html,
+body {
+    margin: 0;
+    padding: 0;
+    min-height: 100%;
+}
+
+body {
+    min-height: 100vh;
+    background:
+        radial-gradient(circle at top left, #1d3557 0, transparent 50%),
+        radial-gradient(circle at bottom right, #05413c 0, transparent 45%),
+        radial-gradient(circle at top right, #25005d 0, transparent 45%),
+        #020617;
+    color: var(--fg);
+    font-family: system-ui, -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", sans-serif;
+    display: flex;
+    justify-content: center;
+    align-items: stretch;
+}
+
+/* ========== LAYOUT WRAPPER ========== */
+.app {
+    width: 100%;
+}
+
+.app-header {
+    padding: 16px 18px 6px;
+    max-width: 960px;
+    margin: 0 auto;
+}
+
+.brand-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.brand-avatar {
+    width: 34px;
+    height: 34px;
+    border-radius: 999px;
+    background:
+        radial-gradient(circle at 30% 20%, #f9fafb 0, #38bdf8 30%, #0f172a 100%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 18px;
+    color: #020617;
+    font-weight: 700;
+    box-shadow: 0 10px 25px rgba(15, 23, 42, 0.75);
+}
+
+.brand-text-main {
+    font-size: 18px;
+    font-weight: 600;
+    letter-spacing: 0.02em;
+}
+
+.brand-text-sub {
+    font-size: 12px;
+    color: var(--fg-soft);
+}
+
+/* ========== CARD CHAT CONTAINER ========== */
+.wrap {
+    max-width: 960px;
+    margin: 8px auto 0;
+    padding: 0 18px 18px;
+}
+
+.card {
+    background: var(--card-bg);
+    border-radius: 24px;
+    border: 1px solid rgba(148, 163, 184, 0.35);
+    box-shadow:
+        0 24px 80px rgba(15, 23, 42, 0.9),
+        0 0 0 1px rgba(15, 23, 42, 0.7);
+    backdrop-filter: blur(22px) saturate(140%);
+    -webkit-backdrop-filter: blur(22px) saturate(140%);
+    padding: 10px 12px 10px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    min-height: min(72vh, 640px);
+    max-height: 82vh;
+}
+
+/* ========== HEADER DI DALAM CARD ========== */
+.chat-header {
+    padding: 6px 10px 6px;
+    border-bottom: 1px solid rgba(148, 163, 184, 0.28);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.chat-header-avatar {
+    width: 30px;
+    height: 30px;
+    border-radius: 999px;
+    background:
+        radial-gradient(circle at 30% 0%, #f9fafb 0, #38bdf8 35%, #1e293b 100%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 17px;
+    box-shadow: 0 12px 30px rgba(15, 23, 42, 0.9);
+}
+
+.chat-header-text-main {
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.chat-header-text-sub {
+    font-size: 11px;
+    color: var(--fg-soft);
+}
+
+/* ========== AREA CHAT (SCROLL) ========== */
+.chat {
+    flex: 1;
+    padding: 8px 4px 4px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    overflow-y: auto;
+    scrollbar-width: thin;
+}
+
+.chat::-webkit-scrollbar {
+    width: 6px;
+}
+
+.chat::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+.chat::-webkit-scrollbar-thumb {
+    background: rgba(148, 163, 184, 0.45);
+    border-radius: 999px;
+}
+
+/* ========== CHAT BUBBLES ========== */
+.bub {
+    max-width: 86%;
+    font-size: 14px;
+    line-height: 1.55;
+    padding: 9px 13px;
+    border-radius: 16px;
+    position: relative;
+    word-wrap: break-word;
+    white-space: pre-line;
+    transition: transform 0.12s ease-out, box-shadow 0.12s ease-out;
+}
+
+.bub.bot {
+    align-self: flex-start;
+    background: var(--bot-bubble);
+    border: 1px solid rgba(148, 163, 184, 0.3);
+    box-shadow: 0 12px 28px rgba(15, 23, 42, 0.75);
+}
+
+.bub.user {
+    align-self: flex-end;
+    background: linear-gradient(135deg, var(--user-bubble), var(--accent-strong));
+    color: #0b1120;
+    font-weight: 500;
+    border: 1px solid rgba(8, 47, 73, 0.4);
+    box-shadow: 0 10px 24px rgba(8, 47, 73, 0.7);
+}
+
+.bub.bot::after,
+.bub.user::after {
+    content: "";
+    position: absolute;
+    bottom: -3px;
+    width: 10px;
+    height: 10px;
+    transform: rotate(45deg);
+}
+
+.bub.bot::after {
+    left: 14px;
+    background: var(--bot-bubble);
+    border-bottom: 1px solid rgba(148, 163, 184, 0.3);
+    border-left: 1px solid rgba(148, 163, 184, 0.3);
+}
+
+.bub.user::after {
+    right: 12px;
+    background: linear-gradient(135deg, var(--user-bubble), var(--accent-strong));
+    border-bottom: 1px solid rgba(8, 47, 73, 0.4);
+    border-right: 1px solid rgba(8, 47, 73, 0.4);
+}
+
+/* ========== TYPING INDICATOR ========== */
+.typing {
+    font-size: 12px;
+    color: var(--fg-soft);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin: 0 4px 4px;
+}
+
+.loading-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 6px 10px;
+    border-radius: 999px;
+    background: rgba(15, 23, 42, 0.96);
+    border: 1px solid rgba(148, 163, 184, 0.42);
+    box-shadow: 0 10px 26px rgba(15, 23, 42, 0.8);
+}
+
+.dot {
+    width: 5px;
+    height: 5px;
+    border-radius: 999px;
+    background: var(--accent);
+    animation: blink 1.2s infinite ease-in-out both;
+}
+
+.dot:nth-child(2) {
+    animation-delay: 0.22s;
+}
+.dot:nth-child(3) {
+    animation-delay: 0.44s;
+}
+
+@keyframes blink {
+    0%, 80%, 100% {
+        transform: scale(0.6);
+        opacity: 0.25;
+    }
+    40% {
+        transform: scale(1);
+        opacity: 1;
+    }
+}
+
+/* ========== INPUT AREA (NAMA / USIA / UPLOAD / PERTANYAAN) ========== */
+.row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: nowrap;
+    margin-top: 6px;
+}
+
+.row-full {
+    width: 100%;
+}
+
+/* supaya input area nempel di bawah tapi tidak absolute */
+#nameRow,
+#ageRow,
+#uploadRow,
+#qRow,
+#loadingRow {
+    padding: 6px 8px;
+    border-radius: 16px;
+    background: radial-gradient(circle at top, rgba(15, 23, 42, 0.9), rgba(15, 23, 42, 0.98));
+    border: 1px solid rgba(148, 163, 184, 0.45);
+    box-shadow: 0 14px 40px rgba(15, 23, 42, 0.9);
+}
+
+/* Input teks & angka */
+input[type="text"],
+input[type="number"] {
+    flex: 1;
+    min-width: 0;
+    padding: 10px 14px;
+    border-radius: 999px;
+    border: 1px solid rgba(148, 163, 184, 0.35);
+    background: rgba(15, 23, 42, 0.95);
+    color: var(--fg);
+    font-size: 14px;
+    outline: none;
+    transition: border-color 0.16s ease, box-shadow 0.16s ease, background 0.16s ease, transform 0.06s ease;
+}
+
+input[type="text"]::placeholder,
+input[type="number"]::placeholder {
+    color: rgba(148, 163, 184, 0.8);
+    font-size: 13px;
+}
+
+input[type="text"]:focus,
+input[type="number"]:focus {
+    border-color: var(--accent);
+    box-shadow: 0 0 0 1px rgba(56, 189, 248, 0.55);
+    background: rgba(15, 23, 42, 0.98);
+    transform: translateY(-0.5px);
+}
+
+/* Input file */
+input[type="file"] {
+    flex: 1;
+    min-width: 0;
+    font-size: 12px;
+    color: var(--fg-soft);
+}
+
+/* Tombol umum */
+button {
+    padding: 9px 14px;
+    border-radius: 999px;
+    border: 1px solid rgba(148, 163, 184, 0.5);
+    background: linear-gradient(135deg, #0f172a, #020617);
+    color: var(--fg);
+    font-size: 13px;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    white-space: nowrap;
+    transition: background 0.18s ease, border-color 0.18s ease, transform 0.08s ease, box-shadow 0.18s ease;
+}
+
+button:hover:not(:disabled) {
+    background: linear-gradient(135deg, #0b1120, #020617);
+    border-color: var(--accent);
+    box-shadow: 0 10px 26px rgba(15, 23, 42, 0.95);
+    transform: translateY(-1px);
+}
+
+button:active:not(:disabled) {
+    transform: translateY(0);
+    box-shadow: 0 5px 16px rgba(15, 23, 42, 0.9);
+}
+
+button:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+    box-shadow: none;
+}
+
+/* Loading row */
+#loadingRow .loading-pill {
+    width: 100%;
+    justify-content: center;
+}
+
+/* ========== SECTION PERTANYAAN (CHOICES) ========== */
+.section {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.section-title {
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--fg-soft);
+}
+
+/* Tombol pilihan single_choice */
+button.opt {
+    padding: 7px 14px;
+    border-radius: 999px;
+    border: 1px solid rgba(148, 163, 184, 0.5);
+    background: radial-gradient(circle at top left, rgba(56, 189, 248, 0.12), rgba(15, 23, 42, 0.98));
+    font-size: 13px;
+    color: var(--fg);
+}
+
+/* Checkbox style -> jadi chips */
+.section label.opt {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 6px 11px;
+    border-radius: 999px;
+    border: 1px solid rgba(148, 163, 184, 0.45);
+    background: radial-gradient(circle at top left, rgba(56, 189, 248, 0.1), rgba(15, 23, 42, 0.98));
+    font-size: 13px;
+    color: var(--fg);
+    cursor: pointer;
+    user-select: none;
+    margin: 2px 4px 4px 0;
+}
+
+.section label.opt input[type="checkbox"] {
+    appearance: none;
+    width: 13px;
+    height: 13px;
+    border-radius: 4px;
+    border: 1px solid rgba(148, 163, 184, 0.6);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(15, 23, 42, 0.9);
+    position: relative;
+    margin: 0;
+}
+
+.section label.opt input[type="checkbox"]::after {
+    content: "";
+    width: 7px;
+    height: 7px;
+    border-radius: 2px;
+    background: transparent;
+    transition: background 0.14s ease, transform 0.14s ease;
+    transform: scale(0.5);
+}
+
+.section label.opt input[type="checkbox"]:checked {
+    border-color: var(--accent);
+    background: rgba(56, 189, 248, 0.15);
+}
+
+.section label.opt input[type="checkbox"]:checked::after {
+    background: var(--accent);
+    transform: scale(1);
+}
+
+/* Input "lainnya" di bawah checkbox */
+.section input[type="text"] {
+    margin-top: 6px;
+    border-radius: 12px;
+}
+
+/* Tombol Kirim pada multi_choice */
+.section > button {
+    align-self: flex-end;
+    margin-top: 4px;
+    padding-inline: 16px;
+}
+
+/* Badge kecil seperti tag */
+.tag-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 4px 10px;
+    border-radius: 999px;
+    background: rgba(15, 23, 42, 0.96);
+    border: 1px solid rgba(148, 163, 184, 0.5);
+    font-size: 11px;
+    margin-top: 4px;
+}
+
+/* ========== PREVIEW GAMBAR ========== */
+.preview {
+    display: block;
+    max-width: 260px;
+    width: 100%;
+    border-radius: 18px;
+    margin-top: 8px;
+    border: 1px solid rgba(148, 163, 184, 0.4);
+    box-shadow: 0 18px 45px rgba(15, 23, 42, 0.9);
+}
+
+/* ========== INFO BAR DI LUAR CARD ========== */
+.muted {
+    opacity: 0.78;
+    font-size: 12px;
+}
+
+.info-bar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px 10px;
+    padding-top: 8px;
+    border-top: 1px dashed rgba(148, 163, 184, 0.45);
+    margin-top: 12px;
+}
+
+.info-badge {
+    padding: 3px 9px;
+    border-radius: 999px;
+    border: 1px solid rgba(148, 163, 184, 0.5);
+    background: rgba(15, 23, 42, 0.9);
+    font-size: 11px;
+}
+
+code {
+    background: rgba(15, 23, 42, 0.98);
+    padding: 2px 6px;
+    border-radius: 999px;
+    font-size: 11px;
+}
+
+a {
+    color: var(--accent);
+}
+
+/* ========== UTILITIES ========== */
+.hidden {
+    display: none !important;
+}
+
+/* ========== RESPONSIVE ========== */
+@media (max-width: 768px) {
+    .app-header {
+        padding: 12px 14px 4px;
+    }
+
+    .wrap {
+        padding: 0 14px 14px;
+    }
+
+    .card {
+        border-radius: 20px;
+        min-height: calc(100vh - 180px);
+        max-height: calc(100vh - 150px);
+    }
+
+    button {
+        font-size: 12px;
+    }
+
+    input[type="file"] {
+        font-size: 11px;
+    }
+}
+
+@media (max-width: 480px) {
+    .brand-text-main {
+        font-size: 16px;
+    }
+
+    .brand-text-sub {
+        font-size: 11px;
+    }
+
+    .chat-header-text-main {
+        font-size: 12px;
+    }
+
+    .bub {
+        font-size: 13px;
+    }
+}
