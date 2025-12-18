@@ -3,7 +3,6 @@
 ![Python](https://img.shields.io/badge/Python-3.9-3776AB?style=flat&logo=python&logoColor=white)
 ![FastAPI](https://img.shields.io/badge/FastAPI-0.68-009688?style=flat&logo=fastapi&logoColor=white)
 ![TensorFlow](https://img.shields.io/badge/TensorFlow-2.x-FF6F00?style=flat&logo=tensorflow&logoColor=white)
-![Docker](https://img.shields.io/badge/Docker-Ready-2496ED?style=flat&logo=docker&logoColor=white)
 ![Status](https://img.shields.io/badge/Status-Live-success)
 
 **WounderTreatment** adalah sistem asisten digital cerdas yang menggabungkan **Computer Vision (Deep Learning)** dan **Expert System (Rule-Based)** untuk melakukan skrining awal jenis luka dan memberikan rekomendasi pertolongan pertama yang relevan.
